@@ -1,140 +1,183 @@
-# 🧠 DocuMind AI
+# DocuMind AI: Intelligent Document Retrieval and Question Answering System
 
 <div align="center">
 
-### Intelligent Document Retrieval & Question Answering System
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Architecture](https://img.shields.io/badge/Architecture-RAG-7B42BC?style=flat-square)
+![LlamaIndex](https://img.shields.io/badge/Framework-LlamaIndex-6C5CE7?style=flat-square)
+![ChromaDB](https://img.shields.io/badge/Vector_DB-ChromaDB-2E8B57?style=flat-square)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Proposed-orange?style=flat-square)
 
-<img src="https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-<img src="https://img.shields.io/badge/RAG-Architecture-7B42BC?style=for-the-badge" />
-<img src="https://img.shields.io/badge/LlamaIndex-Document_Processing-6C5CE7?style=for-the-badge" />
-<img src="https://img.shields.io/badge/ChromaDB-Vector_Database-2E8B57?style=for-the-badge" />
-<br/>
-<img src="https://img.shields.io/badge/NLP-Semantic_Search-009688?style=for-the-badge" />
-<img src="https://img.shields.io/badge/Streamlit-User_Interface-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" />
-
-<br/>
-
-*Transforming complex documents into accessible knowledge through intelligent retrieval, semantic understanding, and AI-powered question answering.*
+*A comparative study of document chunking strategies in Retrieval-Augmented Generation*
 
 </div>
 
 ---
 
-## 📖 01. Project Overview
+## Table of Contents
 
-**DocuMind AI** is an intelligent document retrieval and question-answering system designed to simplify information access from large PDF documents using **Retrieval-Augmented Generation (RAG)**.
-
-The project focuses on implementing and comparing different document chunking strategies to analyse their impact on information retrieval performance and AI-generated answer quality.
-
-The system aims to provide users with an interactive way to upload documents, ask questions, and obtain relevant answers based on document content.
-
----
-
-## ⚠️ 02. Problem Statement
-
-Large documents such as academic textbooks, research papers, university circulars, reports, and legal documents contain extensive information. Finding specific details manually is time-consuming and inefficient.
-
-Traditional keyword-based search methods often struggle to understand the context and meaning of user queries. Furthermore, the way a document is divided into smaller sections, known as **chunks**, can directly influence the relevance and accuracy of retrieved information.
-
-The main challenge is to identify an effective document segmentation strategy that improves retrieval performance and answer quality across different document types.
+1. [Project Overview](#1-project-overview)
+2. [Problem Statement](#2-problem-statement)
+3. [Objectives](#3-objectives)
+4. [System Architecture](#4-system-architecture)
+5. [Process Flow](#5-process-flow)
+6. [Chunking Strategies](#6-chunking-strategies)
+7. [Evaluation Framework](#7-evaluation-framework)
+8. [Technology Stack](#8-technology-stack)
+9. [Expected Outcomes](#9-expected-outcomes)
+10. [Student Information](#10-student-information)
 
 ---
 
-## 🛠️ 03. Technology Stack
+## 1. Project Overview
 
-| Technology | Purpose |
+**DocuMind AI** is a document retrieval and question-answering system that simplifies access to information in large PDF documents using **Retrieval-Augmented Generation (RAG)**.
+
+Users upload a document, ask a question and receive an answer based on its content. The project also compares five chunking strategies to measure how each affects retrieval performance and answer quality.
+
+## 2. Problem Statement
+
+Textbooks, research papers, university circulars, reports and legal documents hold extensive information, and finding a specific detail manually is slow. Keyword search often misses the meaning of a question. The way a document is divided into **chunks** also affects which information is retrieved.
+
+> **Research question:** Which chunking strategy gives the best retrieval performance and answer quality for different document types?
+
+## 3. Objectives
+
+- Build an interactive system for question answering over PDF documents.
+- Implement five chunking strategies within one common pipeline.
+- Keep the embedding model, retriever and answer generator fixed for a controlled comparison.
+- Evaluate and visualise the results for each document type.
+
+## 4. System Architecture
+
+```mermaid
+flowchart TB
+    U([User])
+    subgraph UI["Presentation Layer"]
+        S[Streamlit Interface]
+    end
+    subgraph APP["Application Layer"]
+        E[PyMuPDF Text Extraction]
+        C[Chunking Module]
+        M[Sentence Transformers Embedding]
+        R[Retriever]
+        G[Answer Generator]
+    end
+    subgraph DATA["Data Layer"]
+        V[(ChromaDB Vector Store)]
+    end
+
+    U <--> S
+    S -->|PDF| E --> C --> M --> V
+    S -->|Question| M
+    V --> R --> G --> S
+```
+
+## 5. Process Flow
+
+### Flowchart Symbols
+
+```mermaid
+flowchart LR
+    A([Start or End]) ~~~ B[/Input or Output/] ~~~ C[Process] ~~~ D{Decision} ~~~ F[(Data Store)]
+```
+
+### 5.1 Document Ingestion
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[/Upload PDF/]
+    B --> C[Extract text with PyMuPDF]
+    C --> D{Text found?}
+    D -->|No| X[/Show error message/]
+    X --> Z([End])
+    D -->|Yes| E[/Select chunking strategy/]
+    E --> F[Split text into chunks]
+    F --> G[Generate embeddings]
+    G --> H[(Store in ChromaDB)]
+    H --> Z
+```
+
+### 5.2 Question Answering
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[/Enter question/]
+    B --> C[Embed the question]
+    C --> D[Search for similar chunks]
+    V[(ChromaDB)] --> D
+    D --> E{Relevant context found?}
+    E -->|No| F[/Report that no answer was found/]
+    E -->|Yes| G[Generate answer from context]
+    G --> H[/Display answer and sources/]
+    F --> Z([End])
+    H --> Z
+```
+
+## 6. Chunking Strategies
+
+| No. | Strategy | Method | Expected Strength |
+|:---:|:---|:---|:---|
+| 1 | **Fixed-Size** | Splits by a set number of tokens or characters | Simple baseline |
+| 2 | **Sentence-Based** | Splits at sentence boundaries | Keeps sentences complete |
+| 3 | **Recursive** | Applies hierarchical splitting rules | Preserves logical structure |
+| 4 | **Semantic** | Groups neighbouring text with similar meaning | Keeps topics together |
+| 5 | **Layout-Aware** | Uses headings, tables and clauses | Suits structured documents |
+
+## 7. Evaluation Framework
+
+```mermaid
+flowchart LR
+    A[/Documents and test questions/] --> B[Apply each chunking strategy]
+    B --> C[Run the same retriever and generator]
+    C --> D[Calculate metrics]
+    D --> E[(Results)]
+    E --> F[/Plotly comparison charts/]
+```
+
+| Category | Metric | What It Measures |
+|:---|:---|:---|
+| Retrieval | Hit Rate@k | Whether a correct passage appears in the top *k* results |
+| Retrieval | Mean Reciprocal Rank | How high the first correct passage is ranked |
+| Answer quality | Faithfulness (RAGAS) | Whether the answer is supported by the retrieved text |
+| Answer quality | Answer Relevancy (RAGAS) | Whether the answer addresses the question |
+| Efficiency | Processing time | Time taken to index and to answer |
+
+## 8. Technology Stack
+
+| Layer | Technology | Purpose |
+|:---|:---|:---|
+| Language | Python 3.10+ | Core development |
+| Interface | Streamlit | User interaction |
+| Pipeline | LlamaIndex | RAG pipeline and document processing |
+| Extraction | PyMuPDF | PDF text extraction |
+| Embeddings | Sentence Transformers | Semantic embeddings |
+| Storage | ChromaDB | Vector storage and similarity search |
+| Evaluation | RAGAS | RAG evaluation |
+| Visualisation | Plotly | Result charts |
+
+## 9. Expected Outcomes
+
+- Question answering over uploaded PDF documents, with sources shown.
+- A controlled comparison of five chunking strategies.
+- Visual reports of retrieval performance and answer quality.
+- Recommendations on suitable strategies for different document types.
+
+## 10. Student Information
+
+| Field | Details |
 |:---|:---|
-| 🐍 **Python** | Core programming language |
-| 🎨 **Streamlit** | Interactive user interface |
-| 🧩 **LlamaIndex** | RAG pipeline and document processing |
-| 📄 **PyMuPDF** | PDF text extraction |
-| 🔢 **Sentence Transformers** | Semantic embedding generation |
-| 🗄️ **ChromaDB** | Vector storage and similarity search |
-| 📊 **RAGAS** | RAG performance evaluation |
-| 📈 **Plotly** | Data visualisation |
+| **Student Name** | Ritesh Jadhav |
+| **PRN** | 2124UDSM1022 |
+| **Department** | Artificial Intelligence and Data Science |
+| **Project Category** | Mini Project |
+| **University** | Sanjivani University |
 
 ---
-
-## 💡 04. Proposed Solution
-
-We propose to develop **DocuMind AI**, a RAG-based document intelligence system that enables users to upload PDF documents and ask questions about their content.
-
-The system will extract document text, apply different chunking techniques, generate semantic embeddings, and retrieve relevant information to produce context-aware answers.
-
-Different chunking methods will be tested while keeping the embedding model, retriever, and answer-generation components fixed to ensure a controlled comparison.
-
-### ⚙️ Working Methodology
-
-| Step | Process | Description |
-|:---:|:---|:---|
-| 01 | 📂 Document Upload | Upload PDF documents into the system. |
-| 02 | 📄 Text Extraction | Extract text using PyMuPDF. |
-| 03 | ✂️ Document Chunking | Divide text using different segmentation strategies. |
-| 04 | 🔢 Embedding Generation | Convert text chunks into numerical embeddings. |
-| 05 | 🗄️ Vector Storage | Store embeddings using ChromaDB. |
-| 06 | 🔍 Information Retrieval | Retrieve relevant chunks based on user queries. |
-| 07 | 🤖 Answer Generation | Generate context-based answers through RAG. |
-| 08 | 📊 Performance Evaluation | Compare retrieval and answer quality. |
-
-### 🔬 Chunking Techniques
-
-The following five document segmentation techniques will be implemented and evaluated:
-
-**① Fixed-Size Chunking**
-
-Divides document text into predefined sections based on a fixed number of tokens or characters.
-
-**② Sentence-Based Chunking**
-
-Divides document content according to sentence boundaries to preserve sentence-level meaning.
-
-**③ Recursive Chunking**
-
-Uses hierarchical splitting rules to divide documents into smaller sections while maintaining logical structure.
-
-**④ Semantic Chunking**
-
-Groups text according to semantic meaning and similarity between neighbouring content.
-
-**⑤ Layout-Aware Chunking**
-
-Considers document structure, including headings, tables, and clauses, while creating chunks.
-
----
-
-## 🎯 05. Expected Outcomes
-
-- 📄 Intelligent question answering from uploaded PDF documents.
-- 🔍 Context-aware information retrieval.
-- 🧪 Comparative analysis of different chunking techniques.
-- 📊 Evaluation of retrieval performance and answer quality.
-- 📈 Visual comparison of experimental results.
-- 🏆 Identification of effective chunking strategies for different document types.
-
----
-
-## 👨‍🎓 06. Student Information
 
 <div align="center">
 
-| Academic Details | Information |
-|:---|:---|
-| 👤 **Student Name** | Ritesh Jadhav |
-| 🆔 **PRN Number** | 2124UDSM1022 |
-| 🎓 **Department** | Artificial Intelligence & Data Science |
-| 📚 **Project Category** | Mini Project |
-| 🏛️ **University** | Sanjivani University |
-
-</div>
-
----
-
-<div align="center">
-
-### 🧠 DocuMind AI
-
-**From Documents to Knowledge — Powered by Artificial Intelligence.**
-
-*Mini Project | Artificial Intelligence & Data Science*
+**DocuMind AI: From Documents to Knowledge**
 
 </div>
