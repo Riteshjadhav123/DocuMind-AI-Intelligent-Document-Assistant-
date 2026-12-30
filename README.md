@@ -2,7 +2,12 @@
 
 ### Intelligent Document Retrieval & Question Answering System
 
-\<p> \<img src="[https://img.shields.io/badge/PYTHON-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/PYTHON-3.10+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)"/> \<img src="[https://img.shields.io/badge/RAG-ARCHITECTURE-7B42BC?style=for-the-badge](https://img.shields.io/badge/RAG-ARCHITECTURE-7B42BC?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/LLAMAINDEX-DOCUMENT%20PROCESSING-6C5CE7?style=for-the-badge](https://img.shields.io/badge/LLAMAINDEX-DOCUMENT%20PROCESSING-6C5CE7?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/CHROMADB-VECTOR%20DATABASE-2E8B57?style=for-the-badge](https://img.shields.io/badge/CHROMADB-VECTOR%20DATABASE-2E8B57?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/NLP-SEMANTIC%20SEARCH-009688?style=for-the-badge](https://img.shields.io/badge/NLP-SEMANTIC%20SEARCH-009688?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/STREAMLIT-USER%20INTERFACE-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/STREAMLIT-USER%20INTERFACE-FF4B4B?style=for-the-badge\&logo=streamlit\&logoColor=white)"/> \</p>
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![RAG](https://img.shields.io/badge/RAG-Architecture-7B42BC?style=for-the-badge)
+![LlamaIndex](https://img.shields.io/badge/LlamaIndex-Document_Processing-6C5CE7?style=for-the-badge)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-Vector_Database-2E8B57?style=for-the-badge)
+![NLP](https://img.shields.io/badge/NLP-Semantic_Search-009688?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-User_Interface-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
 *Transforming complex documents into accessible knowledge through intelligent retrieval, semantic understanding, and AI-powered question answering.*
 
@@ -28,16 +33,16 @@ The challenge is to identify an effective document segmentation strategy that im
 
 ## 🛠️ Technology Stack
 
-| Technology               | Purpose                              |
-| :----------------------- | :----------------------------------- |
-| 🐍 Python                | Core programming language            |
-| 🎨 Streamlit             | Interactive user interface           |
-| 🧩 LlamaIndex            | RAG pipeline and document processing |
-| 📄 PyMuPDF               | PDF text extraction                  |
-| 🔢 Sentence Transformers | Semantic embedding generation        |
-| 🗄️ ChromaDB             | Vector storage and similarity search |
-| 📊 RAGAS                 | RAG performance evaluation           |
-| 📈 Plotly                | Data visualisation                   |
+| Technology | Purpose |
+|:---|:---|
+| 🐍 Python | Core programming language |
+| 🎨 Streamlit | Interactive user interface |
+| 🧩 LlamaIndex | RAG pipeline and document processing |
+| 📄 PyMuPDF | PDF text extraction |
+| 🔢 Sentence Transformers | Semantic embedding generation |
+| 🗄️ ChromaDB | Vector storage and similarity search |
+| 📊 RAGAS | RAG performance evaluation |
+| 📈 Plotly | Data visualisation |
 
 ---
 
@@ -70,18 +75,17 @@ The system will extract document text, apply different chunking techniques, gene
 
 ## 👨‍🎓 Student Information
 
-| Academic Details        | Information                            |
-| :---------------------- | :------------------------------------- |
-| 👤 **Name**             | Ritesh Jadhav                          |
-| 🆔 **PRN Number**       | 2124UDSM1022                           |
-| 🎓 **Department**       | Artificial Intelligence & Data Science |
-| 📚 **Project Category** | Mini Project                           |
-| 🏛️ **University**      | Sanjivani University                   |
+| Academic Details | Information |
+|:---|:---|
+| 👤 **Name** | Ritesh Jadhav |
+| 🆔 **PRN Number** | 2124UDSM1022 |
+| 🎓 **Department** | Artificial Intelligence & Data Science |
+| 📚 **Project Category** | Mini Project |
+| 🏛️ **University** | Sanjivani University |
 
 ---
 
-\<p align="center">
-&#x20; \<b>🧠 DocuMind AI\</b>\<br/>
-&#x20; \<i>From Documents to Knowledge — Powered by Artificial Intelligence.\</i>
-\</p>
-
+<p align="center">
+  <b>🧠 DocuMind AI</b><br>
+  <i>From Documents to Knowledge — Powered by Artificial Intelligence.</i>
+</p>
