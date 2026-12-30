@@ -1,119 +1,87 @@
 # 🧠 DocuMind AI
-### 🚀 Intelligent Document Retrieval & Context-Aware Question Answering System
 
-<p align="center">
-  <img src="https://img.shields.io/badge/PROJECT-AI%20%26%20DATA%20SCIENCE-6C5CE7?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/DOMAIN-GENERATIVE%20AI-009688?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/ARCHITECTURE-RAG-8E44AD?style=for-the-badge" />
-</p>
+### Intelligent Document Retrieval & Question Answering System
 
-<p align="center">
-  <i>Transforming complex documents into accessible knowledge through intelligent information retrieval and AI-powered question answering.</i>
-</p>
+\<p> \<img src="[https://img.shields.io/badge/PYTHON-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/PYTHON-3.10+-3776AB?style=for-the-badge\&logo=python\&logoColor=white)"/> \<img src="[https://img.shields.io/badge/RAG-ARCHITECTURE-7B42BC?style=for-the-badge](https://img.shields.io/badge/RAG-ARCHITECTURE-7B42BC?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/LLAMAINDEX-DOCUMENT%20PROCESSING-6C5CE7?style=for-the-badge](https://img.shields.io/badge/LLAMAINDEX-DOCUMENT%20PROCESSING-6C5CE7?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/CHROMADB-VECTOR%20DATABASE-2E8B57?style=for-the-badge](https://img.shields.io/badge/CHROMADB-VECTOR%20DATABASE-2E8B57?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/NLP-SEMANTIC%20SEARCH-009688?style=for-the-badge](https://img.shields.io/badge/NLP-SEMANTIC%20SEARCH-009688?style=for-the-badge)"/> \<img src="[https://img.shields.io/badge/STREAMLIT-USER%20INTERFACE-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white](https://img.shields.io/badge/STREAMLIT-USER%20INTERFACE-FF4B4B?style=for-the-badge\&logo=streamlit\&logoColor=white)"/> \</p>
+
+*Transforming complex documents into accessible knowledge through intelligent retrieval, semantic understanding, and AI-powered question answering.*
 
 ---
 
-## 📌 01. PROJECT OVERVIEW
+## 📖 Overview
 
-**DocuMind AI** is an intelligent document retrieval and question-answering system designed to simplify the way users interact with large PDF documents.
+**DocuMind AI** is an intelligent document question-answering system designed to simplify information retrieval from large PDF documents using **Retrieval-Augmented Generation (RAG)**.
 
-The system leverages **Retrieval-Augmented Generation (RAG)** to retrieve relevant information from uploaded documents and generate context-aware answers.
-
-A key focus of this project is to investigate and compare different document chunking strategies to understand how document segmentation influences retrieval performance and answer quality.
+The project focuses on comparing different document chunking strategies and analysing their impact on information retrieval and AI-generated answer quality.
 
 ---
 
-## ⚠️ 02. PROBLEM STATEMENT
+## ⚠️ Problem Statement
 
-Large documents such as academic textbooks, research papers, university circulars, reports, and legal documents contain extensive information. Finding specific details manually can be time-consuming and inefficient.
+Large documents such as textbooks, research papers, university circulars, reports, and legal documents contain extensive information. Finding specific details manually is time-consuming and inefficient.
 
-Traditional keyword-based search methods often struggle to understand the context and meaning behind user queries. Furthermore, dividing documents into inappropriate sections, known as *chunks*, can result in incomplete information retrieval and inaccurate AI-generated responses.
+Traditional keyword-based search methods often fail to understand the context of user queries. Additionally, different document chunking techniques can affect the relevance and accuracy of retrieved information.
 
-**The primary challenge** is to identify an effective document segmentation strategy that improves information retrieval and maintains the accuracy and relevance of generated answers across different document types.
-
----
-
-## 🛠️ 03. TECHNICAL STACK
-
-| Technology | Application / Purpose |
-|:---|:---|
-| 🐍 **Python** | Core development and processing |
-| 🎨 **Streamlit** | Interactive application interface |
-| 🧩 **LlamaIndex** | RAG pipeline and document indexing |
-| 📄 **PyMuPDF** | PDF text extraction |
-| 🔢 **Sentence Transformers** | Semantic embedding generation |
-| 🗄️ **ChromaDB** | Vector storage and similarity search |
-| 📊 **RAGAS** | RAG evaluation and quality assessment |
-| 📈 **Plotly** | Performance visualisation |
+The challenge is to identify an effective document segmentation strategy that improves retrieval performance and answer quality across different document types.
 
 ---
 
-## 💡 04. PROPOSED SOLUTION
+## 🛠️ Technology Stack
 
-To address the identified problem, we propose **DocuMind AI**, a RAG-based document intelligence system that enables users to upload PDF documents and retrieve relevant answers through natural-language questions.
-
-The proposed system will implement and evaluate multiple document chunking strategies while keeping the embedding model, retriever, and answer-generation components consistent for a controlled comparison.
-
-### ⚙️ Implementation Workflow
-
-**① Document Ingestion**
-- Upload PDF documents.
-- Extract text and document structure using PyMuPDF.
-
-**② Document Segmentation**
-- Apply different chunking strategies to the extracted content.
-
-**③ Embedding Generation**
-- Convert document chunks into numerical vector representations using Sentence Transformers.
-
-**④ Vector Indexing**
-- Store and organise embeddings using ChromaDB.
-
-**⑤ Intelligent Retrieval**
-- Retrieve relevant document chunks based on the semantic meaning of user queries.
-
-**⑥ AI-Powered Answer Generation**
-- Generate context-aware responses using the RAG pipeline.
-
-**⑦ Performance Evaluation**
-- Compare retrieval quality and answer accuracy across different chunking strategies using RAGAS and visual analytics.
-
-### 🔬 Chunking Strategies Under Evaluation
-
-| No. | Technique | Description |
-|:---:|:---|:---|
-| 01 | Fixed-Size Chunking | Divides text into predefined sizes |
-| 02 | Sentence-Based Chunking | Splits content according to sentence boundaries |
-| 03 | Recursive Chunking | Uses hierarchical splitting rules |
-| 04 | Semantic Chunking | Groups text according to semantic similarity |
-| 05 | Layout-Aware Chunking | Preserves headings, tables, and document structure |
+| Technology               | Purpose                              |
+| :----------------------- | :----------------------------------- |
+| 🐍 Python                | Core programming language            |
+| 🎨 Streamlit             | Interactive user interface           |
+| 🧩 LlamaIndex            | RAG pipeline and document processing |
+| 📄 PyMuPDF               | PDF text extraction                  |
+| 🔢 Sentence Transformers | Semantic embedding generation        |
+| 🗄️ ChromaDB             | Vector storage and similarity search |
+| 📊 RAGAS                 | RAG performance evaluation           |
+| 📈 Plotly                | Data visualisation                   |
 
 ---
 
-## 🎯 05. EXPECTED OUTCOMES
+## 💡 Proposed Solution
 
-- 📄 Intelligent question answering from uploaded PDF documents.
-- 🔍 Context-aware information retrieval.
-- 🧪 Controlled comparison of multiple chunking strategies.
-- 📊 Quantitative evaluation of retrieval and answer quality.
-- 📈 Visual representation of experimental results.
-- 🏆 Identification of effective chunking strategies for different document types.
+We propose to develop **DocuMind AI**, a RAG-based document intelligence system that enables users to upload PDF documents and ask questions about their content.
+
+The system will extract document text, apply different chunking techniques, generate semantic embeddings, and retrieve relevant information to produce context-based answers.
+
+### ⚙️ Working Methodology
+
+1. 📂 **Document Upload** – Upload PDF documents.
+2. 📄 **Text Extraction** – Extract document content using PyMuPDF.
+3. ✂️ **Document Chunking** – Divide text using different segmentation techniques.
+4. 🔢 **Embedding Generation** – Generate semantic embeddings using Sentence Transformers.
+5. 🗄️ **Vector Storage** – Store embeddings in ChromaDB.
+6. 🔍 **Information Retrieval** – Retrieve relevant chunks based on user queries.
+7. 🤖 **Answer Generation** – Generate context-aware answers through the RAG pipeline.
+8. 📊 **Performance Evaluation** – Compare chunking techniques based on retrieval and answer quality.
+
+### 🔬 Chunking Techniques
+
+- Fixed-Size Chunking
+- Sentence-Based Chunking
+- Recursive Chunking
+- Semantic Chunking
+- Layout-Aware Chunking
 
 ---
 
-## 👨‍🎓 06. STUDENT DETAILS
+## 👨‍🎓 Student Information
 
-| Academic Information | Details |
-|:---|:---|
-| 👤 **Student Name** | Ritesh Jadhav |
-| 🆔 **PRN Number** | 2124UDSM1022 |
-| 🎓 **Department** | Artificial Intelligence & Data Science |
-| 📚 **Project Category** | Mini Project |
-| 🏛️ **University** | Sanjivani University |
+| Academic Details        | Information                            |
+| :---------------------- | :------------------------------------- |
+| 👤 **Name**             | Ritesh Jadhav                          |
+| 🆔 **PRN Number**       | 2124UDSM1022                           |
+| 🎓 **Department**       | Artificial Intelligence & Data Science |
+| 📚 **Project Category** | Mini Project                           |
+| 🏛️ **University**      | Sanjivani University                   |
 
 ---
 
-<p align="center">
-  <b>🧠 DocuMind AI</b><br/>
-  <i>From Documents to Knowledge — Powered by Artificial Intelligence.</i>
-</p>*
+\<p align="center">
+&#x20; \<b>🧠 DocuMind AI\</b>\<br/>
+&#x20; \<i>From Documents to Knowledge — Powered by Artificial Intelligence.\</i>
+\</p>
+
